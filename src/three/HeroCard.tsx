@@ -9,6 +9,15 @@ import type { HeroCardScene } from './heroCardScene'
 import { hasWebGL, prefersReducedMotion } from './support'
 import { useCardContent } from './useCardContent'
 
+/** Esmaece as bordas do canvas, para a sombra do cartão nunca terminar numa linha reta. */
+const fade = (direction: string) => `linear-gradient(${direction}, transparent, black 5%, black 95%, transparent)`
+const edgeFade = {
+  maskImage: `${fade('to bottom')}, ${fade('to right')}`,
+  WebkitMaskImage: `${fade('to bottom')}, ${fade('to right')}`,
+  maskComposite: 'intersect',
+  WebkitMaskComposite: 'source-in',
+} as const
+
 /**
  * Cartão de acesso 3D ao lado do nome. É um enfeite interativo: tudo o que está escrito nele
  * (nome, cargo, contatos) também está no HTML da página, por isso o canvas fica fora da leitura de tela.
@@ -90,6 +99,7 @@ export function HeroCard({ className }: { className?: string }) {
         ref={canvasRef}
         aria-hidden
         className={cn('absolute inset-0 size-full transition-opacity duration-700', ready ? 'opacity-100' : 'opacity-0')}
+        style={edgeFade}
       />
       <button
         type="button"
