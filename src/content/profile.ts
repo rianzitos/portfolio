@@ -66,7 +66,7 @@ export const profile = {
 
   photo: {
     src: photo,
-    alt: L('Retrato de Rian Rafael, de óculos e camisa vermelha', 'Portrait of Rian Rafael, wearing glasses and a red shirt'),
+    alt: L('Retrato de Rian Rafael, de óculos, terno e gravata', 'Portrait of Rian Rafael, wearing glasses, a suit and a tie'),
     caption: L('Rian Rafael, Mococa (SP)', 'Rian Rafael, Mococa (Brazil)'),
   },
 
