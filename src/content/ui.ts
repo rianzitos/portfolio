@@ -59,6 +59,8 @@ export const ui = {
   about: {
     label: L('Sobre', 'About'),
     aside: L('Quem está por trás do código', 'The person behind the code'),
+    photoColor: L('Ver a foto colorida', 'Show the photo in color'),
+    tapHint: L('Toque para colorir', 'Tap for color'),
   },
 
   featured: {

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, FileText, ShieldCheck } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { CloseButton, Dialog } from '../components/ui/Dialog'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHead } from '../components/ui/SectionHead'
@@ -149,6 +149,18 @@ function CertificateList({ list, onOpen }: { list: Certificate[]; onOpen: (slug:
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const sy = useSpring(y, { stiffness: 320, damping: 32, mass: 0.6 })
+  const listRef = useRef<HTMLDivElement>(null)
+
+  // A prévia fica numa coluna fixa (entre o título e a área) e só acompanha o cursor na vertical,
+  // para não cobrir os nomes dos cursos. Na primeira linha, ela já nasce na altura do cursor:
+  // sem isso, ao chegar rolando a página com o mouse parado, ela surgia no canto da tela.
+  const place = (event: React.PointerEvent, first: boolean) => {
+    const rect = listRef.current?.getBoundingClientRect()
+    if (!rect) return
+    x.set(rect.left + rect.width * 0.455)
+    y.set(event.clientY)
+    if (first) sy.jump(event.clientY)
+  }
 
   useEffect(() => {
     const mq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)')
@@ -162,17 +174,7 @@ function CertificateList({ list, onOpen }: { list: Certificate[]; onOpen: (slug:
   const showPreview = canHover && !reduce
 
   return (
-    <div
-      className="relative mt-8"
-      onPointerMove={(e) => {
-        // A prévia fica numa coluna fixa (entre o título e a área) e só acompanha o cursor na vertical,
-        // para não cobrir os nomes dos cursos.
-        const rect = e.currentTarget.getBoundingClientRect()
-        x.set(rect.left + rect.width * 0.455)
-        y.set(e.clientY)
-      }}
-      onPointerLeave={() => setHovered(null)}
-    >
+    <div ref={listRef} className="relative mt-8" onPointerMove={(e) => place(e, false)} onPointerLeave={() => setHovered(null)}>
       <div className="eyebrow hidden grid-cols-[3rem_1fr_14rem_5rem_7rem_2.75rem] gap-4 border-b border-ink pb-3 text-muted lg:grid">
         <span>{t(ui.certificates.colNumber)}</span>
         <span>{t(ui.certificates.colCourse)}</span>
@@ -194,7 +196,10 @@ function CertificateList({ list, onOpen }: { list: Certificate[]; onOpen: (slug:
             <button
               type="button"
               onClick={() => onOpen(c.slug)}
-              onPointerEnter={() => setHovered(c.slug)}
+              onPointerEnter={(e) => {
+                place(e, hovered === null)
+                setHovered(c.slug)
+              }}
               onFocus={() => setHovered(null)}
               className="group grid w-full grid-cols-[2.25rem_1fr_2.75rem] items-center gap-x-4 gap-y-1 py-4 text-left transition-colors duration-200 hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper lg:grid-cols-[3rem_1fr_14rem_5rem_7rem_2.75rem] lg:py-5"
             >

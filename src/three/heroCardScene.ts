@@ -39,7 +39,7 @@ function shadowTexture() {
   canvas.width = 256
   canvas.height = 256
   const ctx = canvas.getContext('2d')!
-  ctx.filter = 'blur(22px)'
+  ctx.filter = 'blur(13px)'
   ctx.fillStyle = '#000'
   ctx.beginPath()
   ctx.roundRect(48, 48 + (160 - 160 / CARD_RATIO) / 2, 160, 160 / CARD_RATIO, 14)
@@ -221,7 +221,7 @@ export function createHeroCard({ canvas, stage, section, content, reduced, scrol
     // Reflexo e sombra acompanham a inclinação.
     const facing = Math.cos(turn.rotation.y + tilt.rotation.y)
     card.setSheen(Math.sin(turn.rotation.y + tilt.rotation.y) * 1.6 + pointer.y * 0.4, sheenStrength * Math.min(1, Math.abs(facing) * 1.4))
-    shadow.position.set(0.07 - tilt.rotation.y * 0.22, rig.position.y - 0.1 + tilt.rotation.x * 0.18, -0.4)
+    shadow.position.set(0.05 - tilt.rotation.y * 0.16, rig.position.y - 0.06 + tilt.rotation.x * 0.12, -0.4)
     shadow.scale.set(Math.max(0.12, Math.abs(facing)) * rig.scale.x, rig.scale.x, 1)
     shadow.rotation.z = BASE_ROLL
     shadowMaterial.opacity = shadowStrength * motion.intro * (1 - away)

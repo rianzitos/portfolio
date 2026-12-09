@@ -91,7 +91,7 @@ Os totais (número de cursos, horas, horas por área) são calculados sozinhos. 
 
 ### Trocar a foto
 
-Substitua `src/assets/rian.webp` (proporção 3:4, por exemplo 720 × 960 px). O texto alternativo e a legenda ficam em `profile.photo`.
+Substitua `src/assets/rian.webp` (quadrada, de preferência com 800 × 800 px ou mais). O texto alternativo e a legenda ficam em `profile.photo`. A foto aparece em preto e branco e fica colorida ao passar o mouse; no celular, com um toque.
 
 ### Telas e vídeo do SICAPDA
 

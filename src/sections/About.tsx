@@ -4,15 +4,19 @@ import { sectionNumber } from '../content/navigation'
 import { profile } from '../content/profile'
 import { ui } from '../content/ui'
 import { useT } from '../i18n'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
+import { cn } from '../lib/cn'
 import { useScrub } from '../lib/useScrub'
 
 export function About() {
   const t = useT()
   const { about, photo } = profile
-  const frameRef = useRef<HTMLDivElement>(null)
+  const frameRef = useRef<HTMLButtonElement>(null)
   const photoRef = useRef<HTMLImageElement>(null)
-  useScrub(photoRef, { from: { yPercent: -7 }, to: { yPercent: 7 }, trigger: frameRef })
+  // A foto é em preto e branco. No computador fica colorida ao passar o mouse; em qualquer
+  // aparelho, um clique (ou toque) deixa colorida até o próximo clique.
+  const [colored, setColored] = useState(false)
+  useScrub(photoRef, { from: { yPercent: -4 }, to: { yPercent: 4 }, trigger: frameRef })
   return (
     <section id="sobre" className="relative py-24 sm:py-32">
       <div className="shell">
@@ -21,20 +25,41 @@ export function About() {
         <div className="grid-12 mt-12 gap-y-14 sm:mt-16">
           <Reveal className="col-span-12 sm:col-span-7 md:col-span-5 lg:col-span-4">
             <figure>
-              <div ref={frameRef} className="relative aspect-[3/4] overflow-hidden bg-paper-3">
+              <button
+                ref={frameRef}
+                type="button"
+                aria-pressed={colored}
+                onClick={() => setColored((value) => !value)}
+                className="group relative block aspect-square w-full cursor-pointer overflow-hidden bg-paper-3"
+              >
                 <img
                   ref={photoRef}
                   src={photo.src}
                   alt={t(photo.alt)}
-                  width={720}
-                  height={960}
+                  width={800}
+                  height={800}
                   loading="lazy"
                   decoding="async"
-                  className="size-full scale-[1.16] object-cover grayscale contrast-[1.08] transition-[filter] duration-700 hover:grayscale-0"
+                  className={cn(
+                    'size-full scale-[1.1] object-cover contrast-[1.08] transition-[filter] duration-700',
+                    colored ? 'grayscale-0' : 'grayscale group-hover:grayscale-0',
+                  )}
                 />
+                <span className="sr-only">{t(ui.about.photoColor)}</span>
                 <span aria-hidden className="absolute top-3 left-3 size-3 border-t border-l border-bone" />
                 <span aria-hidden className="absolute right-3 bottom-3 size-3 border-r border-b border-bone" />
-              </div>
+                {/* Dica só em telas de toque, onde não existe "passar o mouse". */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    'eyebrow absolute bottom-3 left-3 hidden items-center gap-1.5 bg-carbon/75 px-2 py-1 text-[0.62rem] text-bone transition-opacity duration-500 [@media(hover:none)]:inline-flex',
+                    colored && 'opacity-0',
+                  )}
+                >
+                  <span className="size-1.5 rounded-full bg-signal" />
+                  {t(ui.about.tapHint)}
+                </span>
+              </button>
               <figcaption className="eyebrow mt-3 flex justify-between gap-4 text-muted">
                 <span>Fig. 01</span>
                 <span>{t(photo.caption)}</span>
