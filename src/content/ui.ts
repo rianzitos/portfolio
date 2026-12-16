@@ -6,10 +6,10 @@ import { L } from '../i18n'
  */
 export const ui = {
   meta: {
-    homeTitle: L('Rian Rafael — Desenvolvedor de software em formação', 'Rian Rafael — Software developer in training'),
+    homeTitle: L('Rian Rafael — Técnico em Desenvolvimento de Sistemas', 'Rian Rafael — Systems Development Technician'),
     homeDescription: L(
-      'Portfólio de Rian Rafael, estudante de Desenvolvimento de Sistemas no SENAI (Mococa, SP). Projetos web, back-end e mobile, com destaque para o SICAPDA, e certificados de cursos do SENAI-SP.',
-      'Portfolio of Rian Rafael, a Systems Development student at SENAI (Mococa, Brazil). Web, back-end and mobile projects, featuring SICAPDA, plus course certificates from SENAI-SP.',
+      'Portfólio de Rian Rafael (Mococa, SP), técnico em Desenvolvimento de Sistemas pelo SENAI e vencedor do Prêmio Roberto Mange 2026 como melhor aluno formando dos cursos técnicos. Projetos web, back-end e mobile, com destaque para o SICAPDA.',
+      'Portfolio of Rian Rafael (Mococa, Brazil), Systems Development technician from SENAI and winner of the 2026 Roberto Mange Award as the best graduating student in the technical courses. Web, back-end and mobile projects, featuring SICAPDA.',
     ),
     caseTitle: L('SICAPDA — Estudo de caso · Rian Rafael', 'SICAPDA — Case study · Rian Rafael'),
     caseDescription: L(
@@ -35,7 +35,7 @@ export const ui = {
 
   header: {
     skip: L('Pular para o conteúdo', 'Skip to content'),
-    tagline: L('Dev. em formação', 'Dev in training'),
+    tagline: L('Dev. de sistemas', 'Systems developer'),
     sections: L('Seções', 'Sections'),
     menu: L('Menu', 'Menu'),
     backToTopAria: L('voltar ao topo', 'back to top'),
@@ -61,6 +61,18 @@ export const ui = {
     aside: L('Quem está por trás do código', 'The person behind the code'),
     photoColor: L('Ver a foto colorida', 'Show the photo in color'),
     tapHint: L('Toque para colorir', 'Tap for color'),
+  },
+
+  award: {
+    label: L('Prêmio', 'Award'),
+    aside: L('SENAI · São João da Boa Vista · 2026', 'SENAI · São João da Boa Vista · 2026'),
+    eyebrow: L('Prêmio', 'Award'),
+    school: L('Escola', 'School'),
+    edition: L('Turma', 'Class'),
+    date: L('Entregue em', 'Awarded on'),
+    caption: L('Certificado do Prêmio Roberto Mange', 'Roberto Mange Award certificate'),
+    enlarge: L('Ampliar o certificado do prêmio', 'Enlarge the award certificate'),
+    heroAria: L('Ver o prêmio', 'See the award'),
   },
 
   featured: {
