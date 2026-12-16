@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
+import { Award } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { BrandIcon } from '../components/ui/BrandIcon'
+import { award } from '../content/award'
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { sections } from '../content/navigation'
 import { profile } from '../content/profile'
@@ -59,6 +61,17 @@ export function Hero() {
           >
             <p className="eyebrow text-signal-ink">{t(profile.role)}</p>
             <p className="mt-4 max-w-[34rem] text-[1.2rem] leading-[1.45] text-pretty sm:text-[1.35rem]">{t(profile.heroBio)}</p>
+            {/* Selo do prêmio: o principal destaque, logo abaixo da bio. */}
+            <a
+              href="#premio"
+              className="group mt-6 flex w-fit max-w-[34rem] items-start gap-3 border-l-2 border-signal py-1 pl-3 transition-colors hover:text-signal-ink"
+            >
+              <Award aria-hidden size={18} className="mt-[0.15em] shrink-0 text-signal-ink" />
+              <span className="text-[0.98rem] leading-snug font-semibold text-pretty">
+                <span className="link-underline">{t(award.short)}</span>
+                <span className="sr-only"> — {t(ui.award.heroAria)}</span>
+              </span>
+            </a>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="#sicapda" arrow="down">
                 {t(ui.hero.viewProjects)}

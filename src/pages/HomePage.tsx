@@ -3,6 +3,7 @@ import { SiteFooter } from '../components/layout/SiteFooter'
 import { SiteHeader } from '../components/layout/SiteHeader'
 import { sections } from '../content/navigation'
 import { About } from '../sections/About'
+import { Award } from '../sections/Award'
 import { Certificates } from '../sections/Certificates'
 import { Contact } from '../sections/Contact'
 import { Education } from '../sections/Education'
@@ -24,6 +25,7 @@ export function HomePage() {
       <main id="conteudo">
         <Hero />
         <About />
+        <Award />
         <FeaturedSicapda caseStudyHref="./sicapda/" />
         <Projects />
         <Stack />

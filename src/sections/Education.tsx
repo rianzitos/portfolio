@@ -1,4 +1,4 @@
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowDownRight, Award } from 'lucide-react'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHead } from '../components/ui/SectionHead'
 import { certificates } from '../content/certificates'
@@ -67,8 +67,17 @@ export function Education() {
                   <p className="display mt-3 text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[0.9]">{item.institution}</p>
                   <h3 className="mt-3 text-[1.3rem] leading-tight font-bold tracking-[-0.02em]">{t(item.title)}</h3>
                   <p className="mt-2 max-w-xl leading-relaxed text-pretty text-muted">{t(item.description)}</p>
+                  {item.badge && (
+                    <a
+                      href={item.badge.href}
+                      className="mt-4 inline-flex min-h-11 items-center gap-2.5 border border-signal-ink/40 px-3.5 py-2 text-[0.92rem] font-semibold text-signal-ink transition-colors hover:border-signal-ink hover:bg-signal-ink hover:text-paper"
+                    >
+                      <Award aria-hidden size={16} className="shrink-0" />
+                      {t(item.badge.label)}
+                    </a>
+                  )}
                   {item.link && (
-                    <a href={item.link.href} className="eyebrow group mt-4 inline-flex min-h-11 items-center gap-2">
+                    <a href={item.link.href} className="eyebrow group mt-4 flex w-fit min-h-11 items-center gap-2">
                       <span className="link-underline">{t(item.link.label)}</span>
                       <ArrowDownRight
                         aria-hidden

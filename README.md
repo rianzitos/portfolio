@@ -1,8 +1,8 @@
 # Portfólio — Rian Rafael
 
-Portfólio pessoal de Rian Rafael, estudante do técnico em Desenvolvimento de Sistemas no SENAI (Mococa, SP).
+Portfólio pessoal de Rian Rafael (Mococa, SP), técnico em Desenvolvimento de Sistemas pelo SENAI e vencedor do Prêmio Roberto Mange 2026.
 
-- **Página inicial** (`/`): apresentação, sobre, SICAPDA em destaque, outros projetos, stack, cursos e certificados, formação e contato.
+- **Página inicial** (`/`): apresentação, sobre, Prêmio Roberto Mange, SICAPDA em destaque, outros projetos, stack, cursos e certificados, formação e contato.
 - **Estudo de caso** (`/sicapda/`): o SICAPDA em detalhes, com vídeo, diagrama de funcionamento, funcionalidades, telas do sistema web, telas do app e equipe.
 
 O site tem versão em **português e inglês** e **tema claro e escuro**, com os dois botões no cabeçalho.
@@ -44,6 +44,7 @@ Todo o texto do site está em `src/content/`. Não é preciso mexer nos componen
 | SICAPDA: textos, telas, vídeo, equipe, links | `src/content/sicapda.ts` |
 | Cursos e certificados | `src/content/certificates.ts` |
 | Formação acadêmica | `src/content/education.ts` |
+| Prêmio Roberto Mange (textos e certificado) | `src/content/award.ts` |
 | Textos de interface (botões, títulos de seção, rótulos) | `src/content/ui.ts` |
 
 ### Português e inglês
@@ -51,7 +52,7 @@ Todo o texto do site está em `src/content/`. Não é preciso mexer nos componen
 Todo texto traduzido é escrito com `L('português', 'english')`, as duas versões lado a lado:
 
 ```ts
-role: L('Desenvolvedor de software em formação', 'Software developer in training'),
+role: L('Técnico em Desenvolvimento de Sistemas', 'Systems Development Technician'),
 ```
 
 Ao mudar um texto, atualize as duas versões. Nomes próprios e termos iguais nos dois idiomas (como `'SICAPDA'` ou `'JavaScript'`) podem ficar como texto simples.
@@ -88,6 +89,10 @@ Em `src/content/projects.ts`, copie um objeto da lista `projects` e preencha `ti
 Os totais (número de cursos, horas, horas por área) são calculados sozinhos. Se tiver só o PDF, tudo bem: o visualizador mostra o botão "Abrir PDF" sem a imagem.
 
 > **Privacidade:** os PDFs originais do SENAI trazem o número do RG. As versões em `src/assets/certificados/` foram geradas com o número coberto por uma tarja (e por isso o texto do PDF não é selecionável). Faça o mesmo com certificados novos antes de publicar.
+
+### Certificado do prêmio
+
+A imagem do certificado do Prêmio Roberto Mange fica em `src/assets/premio/`, em dois tamanhos: `premio-roberto-mange-1400.webp` (aparece na seção) e `premio-roberto-mange.webp` (2400 px, abre ao clicar). Foi digitalizada a partir de uma foto, com a perspectiva corrigida. Se tiver uma digitalização melhor, substitua os dois arquivos mantendo os nomes.
 
 ### Trocar a foto
 
