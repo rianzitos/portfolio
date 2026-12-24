@@ -20,8 +20,8 @@ export const education: EducationItem[] = [
     status: 'concluido',
     period: L('2º semestre de 2026 · 1.200 horas', '2nd semester of 2026 · 1,200 hours'),
     description: L(
-      'Desenvolvimento web, banco de dados, integração de sistemas, interfaces e aplicativos mobile. O projeto integrador (TCC) foi o SICAPDA. Formado como o melhor aluno dos cursos técnicos da escola no semestre.',
-      'Web development, databases, systems integration, interfaces and mobile apps. The capstone project was SICAPDA. Graduated as the school’s top student in the technical courses that semester.',
+      'Desenvolvimento web, banco de dados, integração de sistemas, interfaces e aplicativos mobile. O projeto integrador (TCC) foi o SICAPDA. Formado como o melhor aluno dos cursos técnicos dos SENAI da região de São João da Boa Vista no semestre.',
+      'Web development, databases, systems integration, interfaces and mobile apps. The capstone project was SICAPDA. Graduated as the best student in the technical courses of the SENAI schools in the São João da Boa Vista region that semester.',
     ),
     badge: { label: award.short, href: '#premio' },
     link: { href: '#sicapda', label: L('Ver o projeto integrador', 'See the capstone project') },
