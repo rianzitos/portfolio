@@ -20,12 +20,12 @@ export const award = {
   /** Data impressa no certificado (AAAA-MM-DD). */
   date: '2026-12-15',
   lead: L(
-    'Me formei como o melhor aluno entre os formandos de todos os cursos técnicos da escola no semestre.',
-    'I graduated as the top student among all of the school’s technical course graduates that semester.',
+    'Fui o melhor aluno formando dos cursos técnicos dos SENAI da região de São João da Boa Vista no 2º semestre de 2026.',
+    'I was the best graduating student in the technical courses of the SENAI schools in the São João da Boa Vista region in the 2nd semester of 2026.',
   ),
   text: L(
-    'O Prêmio Roberto Mange é a homenagem que as escolas do SENAI-SP fazem aos alunos de maior destaque em cada turma de formandos. O nome lembra o engenheiro Roberto Mange, um dos fundadores do SENAI. Recebi o prêmio ao concluir o técnico em Desenvolvimento de Sistemas, curso em que o SICAPDA foi o meu projeto integrador.',
-    'The Roberto Mange Award is how SENAI-SP schools honor the standout students in each graduating class. It is named after engineer Roberto Mange, one of SENAI’s founders. I received it on completing the technical course in Systems Development, where SICAPDA was my capstone project.',
+    'O Prêmio Roberto Mange é dado ao melhor aluno dos cursos técnicos dos SENAI da região de São João da Boa Vista. O nome lembra o engenheiro Roberto Mange, um dos fundadores do SENAI. Recebi o prêmio ao concluir o técnico em Desenvolvimento de Sistemas, curso em que o SICAPDA foi o meu projeto integrador.',
+    'The Roberto Mange Award goes to the best student in the technical courses of the SENAI schools in the São João da Boa Vista region. It is named after engineer Roberto Mange, one of SENAI’s founders. I received it on completing the technical course in Systems Development, where SICAPDA was my capstone project.',
   ),
   certificate: {
     src: certificate,

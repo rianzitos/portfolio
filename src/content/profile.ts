@@ -33,8 +33,8 @@ export const profile = {
       {
         title: L('Formação', 'Education'),
         text: L(
-          'Concluí o técnico em Desenvolvimento de Sistemas no SENAI, com 1.200 horas, junto com o ensino médio no SESI. Me formei com o Prêmio Roberto Mange, como melhor aluno formando dos cursos técnicos da escola. No curso trabalhei com desenvolvimento web, banco de dados, integração de sistemas, interfaces e aplicativos mobile.',
-          'I completed the 1,200-hour technical course in Systems Development at SENAI alongside high school at SESI, and graduated with the Roberto Mange Award as the school’s best graduating student in the technical courses. The course covered web development, databases, systems integration, interfaces and mobile apps.',
+          'Concluí o técnico em Desenvolvimento de Sistemas no SENAI, com 1.200 horas, junto com o ensino médio no SESI. Me formei com o Prêmio Roberto Mange, como melhor aluno formando dos cursos técnicos dos SENAI da região de São João da Boa Vista. No curso trabalhei com desenvolvimento web, banco de dados, integração de sistemas, interfaces e aplicativos mobile.',
+          'I completed the 1,200-hour technical course in Systems Development at SENAI alongside high school at SESI, and graduated with the Roberto Mange Award as the best graduating student in the technical courses of the SENAI schools in the São João da Boa Vista region. The course covered web development, databases, systems integration, interfaces and mobile apps.',
         ),
       },
       {
